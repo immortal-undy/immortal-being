@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMMORTAL BEING [UNDY] — Official Discord Community</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-purple: #a855f7;
+      --neon-blue: #3b82f6;
+      --bg-dark: #030306;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+    .font-cyber {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* Animated Cyber Grid Background */
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(168, 85, 247, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: -2;
+      animation: gridMove 25s linear infinite;
+    }
+    @keyframes gridMove {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(48px); }
+    }
+
+    /* Floating Neon Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: -1;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 380px;
+      height: 380px;
+      background: #7c3aed;
+      top: -80px;
+      left: -80px;
+    }
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      background: #2563eb;
+      bottom: -100px;
+      right: -100px;
+      animation-delay: -6s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 50px) scale(1.12); }
+    }
+
+    /* Neon Text & Borders */
+    .neon-text {
+      text-shadow: 0 0 16px rgba(168, 85, 247, 0.75), 0 0 36px rgba(59, 130, 246, 0.45);
+    }
+    .glass-card {
+      background: rgba(12, 12, 22, 0.78);
+      border: 1px solid rgba(168, 85, 247, 0.22);
+      backdrop-filter: blur(14px);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .glass-card:hover {
+      border-color: rgba(168, 85, 247, 0.75);
+      transform: translateY(-6px);
+      box-shadow: 0 14px 36px rgba(124, 58, 237, 0.22);
+    }
+
+    /* Glowing Button */
+    .btn-cyber {
+      background: linear-gradient(90deg, #7c3aed, #2563eb, #7c3aed);
+      background-size: 200% auto;
+      box-shadow: 0 0 22px rgba(124, 58, 237, 0.5);
+      transition: all 0.3s ease;
+      animation: gradientShift 4s linear infinite;
+    }
+    .btn-cyber:hover {
+      box-shadow: 0 0 34px rgba(168, 85, 247, 0.85);
+      transform: scale(1.04);
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* Typing Cursor */
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.1em;
+      background-color: #a855f7;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 0.9s infinite;
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.7s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Accordion */
+    .rule-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+    .rule-item.open .rule-content {
+      max-height: 220px;
+      padding-top: 10px;
+    }
+    .rule-item.open .chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-purple-600 selection:text-white">
+
+  <div class="cyber-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-[#030306]/80 backdrop-blur-xl border-b border-purple-500/20">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+      <a href="#" class="font-cyber text-base sm:text-xl font-black tracking-wider text-white flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-purple-500 shadow-[0_0_10px_#a855f7] animate-pulse"></span>
+        <span>IMMORTAL <span class="text-purple-400">BEING</span></span>
+        <span class="text-[11px] px-2 py-0.5 rounded bg-purple-500/20 border border-purple-500/40 text-purple-300">[UNDY]</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
+        <a href="#stats" class="hover:text-purple-400 transition">Dashboard</a>
+        <a href="#squads" class="hover:text-purple-400 transition">Squads</a>
+        <a href="#rules" class="hover:text-purple-400 transition">Rules</a>
+      </nav>
+      <a href="https://discord.gg/yn7dM77G" target="_blank" rel="noopener noreferrer"
+         class="btn-cyber text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg">
+        Join Discord
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative flex flex-col items-center justify-center text-center px-5 pt-20 pb-16 sm:pt-28 sm:pb-24">
+    <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/40 text-purple-300 mb-6">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+      <span>Community Online • Active Voice Rooms</span>
+    </div>
+
+    <h1 class="font-cyber text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white neon-text leading-tight mb-5">
+      IMMORTAL BEING<br />
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-300">[UNDY]</span>
+    </h1>
+
+    <div class="h-8 sm:h-10 mb-6 flex items-center justify-center">
+      <p class="font-cyber text-sm sm:text-lg text-purple-300 tracking-wide">
+        <span id="typewriter"></span><span class="cursor"></span>
+      </p>
+    </div>
+
+    <p class="text-gray-300 text-sm sm:text-lg leading-relaxed max-w-2xl mx-auto mb-10">
+      The ultimate cyber-themed Discord hub for gamers, anime fans, and creators. Squad up in Free Fire, Roblox, and Minecraft, grind ranks, chill in late-night voice rooms, and rise through the community tiers.
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+      <a href="https://discord.gg/yn7dM77G" target="_blank" rel="noopener noreferrer"
+         class="btn-cyber w-full sm:w-auto text-white font-bold px-8 py-4 rounded-xl text-base flex items-center justify-center gap-2">
+        <span>Enter The Server</span>
+        <span>→</span>
+      </a>
+      <a href="#rules"
+         class="w-full sm:w-auto border border-purple-500/40 hover:border-purple-400 bg-purple-500/10 text-gray-100 font-semibold px-8 py-4 rounded-xl text-base transition">
+        Read Server Rules
+      </a>
+    </div>
+  </section>
+
+  <!-- Live-Style Dashboard Stats -->
+  <section id="stats" class="max-w-6xl mx-auto w-full px-5 py-10 reveal">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+      <div class="glass-card p-5 rounded-2xl text-center">
+        <p class="font-cyber text-2xl sm:text-3xl font-black text-white counter" data-target="24">0</p>
+        <p class="text-xs sm:text-sm text-purple-300 mt-1 uppercase tracking-wider">7/365 Active</p>
+      </div>
+      <div class="glass-card p-5 rounded-2xl text-center">
+        <p class="font-cyber text-2xl sm:text-3xl font-black text-cyan-300">3+</p>
+        <p class="text-xs sm:text-sm text-gray-400 mt-1 uppercase tracking-wider">Game Squads</p>
+      </div>
+      <div class="glass-card p-5 rounded-2xl text-center">
+        <p class="font-cyber text-2xl sm:text-3xl font-black text-purple-400 counter" data-target="12">0</p>
+        <p class="text-xs sm:text-sm text-gray-400 mt-1 uppercase tracking-wider">Core Rules</p>
+      </div>
+      <div class="glass-card p-5 rounded-2xl text-center">
+        <p class="font-cyber text-2xl sm:text-3xl font-black text-emerald-400">FREE</p>
+        <p class="text-xs sm:text-sm text-gray-400 mt-1 uppercase tracking-wider">To Join Now</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Squads & Features Section -->
+  <section id="squads" class="max-w-6xl mx-auto w-full px-5 py-16 reveal">
+    <div class="text-center mb-12">
+      <span class="text-xs font-semibold uppercase tracking-widest text-purple-400">Community Hub</span>
+      <h2 class="font-cyber text-2xl sm:text-4xl font-black text-white mt-2">
+        Inside <span class="text-purple-400">[UNDY]</span>
+      </h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="glass-card p-7 rounded-2xl">
+        <div class="w-12 h-12 rounded-xl bg-orange-500/15 border border-orange-500/40 flex items-center justify-center text-2xl mb-5">🔥</div>
+        <h3 class="font-cyber text-lg font-bold text-white mb-2">Free Fire Division</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Daily CS & BR rank pushes, custom room tournaments, Grandmaster grind squads, and instant voice party matchmaking.
+        </p>
+      </div>
+      <div class="glass-card p-7 rounded-2xl">
+        <div class="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-500/40 flex items-center justify-center text-2xl mb-5">🎮</div>
+        <h3 class="font-cyber text-lg font-bold text-white mb-2">Roblox & Minecraft</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Team up for Bedwars, survival worlds, minigame nights, and chill multiplayer build sessions with friends.
+        </p>
+      </div>
+      <div class="glass-card p-7 rounded-2xl">
+        <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/40 flex items-center justify-center text-2xl mb-5">🎙️</div>
+        <h3 class="font-cyber text-lg font-bold text-white mb-2">Voice, Anime & Events</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Solo, Duo, Trio, and Squad voice lounges, late-night anime discussions, music bots, and regular community giveaways.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Rules Section -->
+  <section id="rules" class="max-w-4xl mx-auto w-full px-5 py-16 reveal">
+    <div class="text-center mb-10">
+      <span class="text-xs font-semibold uppercase tracking-widest text-purple-400">Code of Conduct</span>
+      <h2 class="font-cyber text-2xl sm:text-4xl font-black text-white mt-2">
+        Server Rules & Guidelines
+      </h2>
+      <p class="text-gray-400 text-sm mt-2">Tap any rule to expand details and keep the community safe.</p>
+    </div>
+
+    <div class="space-y-3" id="rulesAccordion">
+      <div class="glass-card rounded-xl p-5 rule-item cursor-pointer" onclick="toggleRule(this)">
+        <div class="flex items-center justify-between">
+          <span class="font-cyber text-sm sm:text-base font-bold text-white">01. Respect Every Member</span>
+          <span class="chevron text-purple-400 transition-transform duration-300">▼</span>
+        </div>
+        <div class="rule-content text-gray-400 text-sm leading-relaxed">
+          Treat everyone with respect. Harassment, bullying, hate speech, racism, or personal attacks are strictly prohibited in text and voice channels.
+        </div>
+      </div>
+
+      <div class="glass-card rounded-xl p-5 rule-item cursor-pointer" onclick="toggleRule(this)">
+        <div class="flex items-center justify-between">
+          <span class="font-cyber text-sm sm:text-base font-bold text-white">02. No Spam or Flooding</span>
+          <span class="chevron text-purple-400 transition-transform duration-300">▼</span>
+        </div>
+        <div class="rule-content text-gray-400 text-sm leading-relaxed">
+          Avoid repeating messages, excessive caps, mass pings, emoji walls, or mic-spamming in voice rooms. Keep chats readable for everyone.
+        </div>
+      </div>
+
+      <div class="glass-card rounded-xl p-5 rule-item cursor-pointer" onclick="toggleRule(this)">
+        <div class="flex items-center justify-between">
+          <span class="font-cyber text-sm sm:text-base font-bold text-white">03. No Unauthorized Self-Promotion</span>
+          <span class="chevron text-purple-400 transition-transform duration-300">▼</span>
+        </div>
+        <div class="rule-content text-gray-400 text-sm leading-relaxed">
+          Do not post Discord server invites, YouTube links, or social media ads in general chats or DMs. Use designated creator channels only.
+        </div>
+      </div>
+
+      <div class="glass-card rounded-xl p-5 rule-item cursor-pointer" onclick="toggleRule(this)">
+        <div class="flex items-center justify-between">
+          <span class="font-cyber text-sm sm:text-base font-bold text-white">04. Keep Content SFW</span>
+          <span class="chevron text-purple-400 transition-transform duration-300">▼</span>
+        </div>
+        <div class="rule-content text-gray-400 text-sm leading-relaxed">
+          No NSFW, gore, explicit, or inappropriate media, avatars, usernames, or discussions anywhere on the server.
+        </div>
+      </div>
+
+      <div class="glass-card rounded-xl p-5 rule-item cursor-pointer" onclick="toggleRule(this)">
+        <div class="flex items-center justify-between">
+          <span class="font-cyber text-sm sm:text-base font-bold text-white">05. Protect Privacy & No Doxxing</span>
+          <span class="chevron text-purple-400 transition-transform duration-300">▼</span>
+        </div>
+        <div class="rule-content text-gray-400 text-sm leading-relaxed">
+          Never share personal details (phone numbers, addresses, private photos, IPs) of yourself or any other member.
+        </div>
+      </div>
+
+      <div class="glass-card rounded-xl p-5 rule-item cursor-pointer" onclick="toggleRule(this)">
+        <div class="flex items-center justify-between">
+          <span class="font-cyber text-sm sm:text-base font-bold text-white">06. Follow Discord ToS & Staff</span>
+          <span class="chevron text-purple-400 transition-transform duration-300">▼</span>
+        </div>
+        <div class="rule-content text-gray-400 text-sm leading-relaxed">
+          All Discord Terms of Service and Community Guidelines apply here. Respect staff decisions and use tickets if you need to appeal.
+        </div>
+      </div>
+    </div>
+
+    <!-- Punishment Tiers -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8">
+      <div class="glass-card rounded-xl p-4 text-center border-yellow-500/30">
+        <p class="font-cyber text-xs font-bold text-yellow-400">TIER 1</p>
+        <p class="text-xs text-gray-300 mt-1">Verbal Warning</p>
+      </div>
+      <div class="glass-card rounded-xl p-4 text-center border-orange-500/30">
+        <p class="font-cyber text-xs font-bold text-orange-400">TIER 2</p>
+        <p class="text-xs text-gray-300 mt-1">Temporary Mute</p>
+      </div>
+      <div class="glass-card rounded-xl p-4 text-center border-red-500/30">
+        <p class="font-cyber text-xs font-bold text-red-400">TIER 3</p>
+        <p class="text-xs text-gray-300 mt-1">Server Kick</p>
+      </div>
+      <div class="glass-card rounded-xl p-4 text-center border-purple-500/40">
+        <p class="font-cyber text-xs font-bold text-purple-400">TIER 4</p>
+        <p class="text-xs text-gray-300 mt-1">Permanent Ban</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Footer -->
+  <footer class="border-t border-purple-500/20 mt-12 py-12 px-5 text-center bg-[#030306]/70">
+    <h3 class="font-cyber text-xl sm:text-2xl font-black text-white mb-3">Ready to Join the Squad?</h3>
+    <p class="text-gray-400 text-sm mb-6">Jump into IMMORTAL BEING [UNDY] and meet your next team.</p>
+    <a href="https://discord.gg/yn7dM77G" target="_blank" rel="noopener noreferrer"
+       class="btn-cyber inline-block text-white font-bold px-8 py-3.5 rounded-xl text-sm mb-8">
+      Join https://discord.gg/yn7dM77G
+    </a>
+    <p class="text-gray-600 text-xs">© IMMORTAL BEING [UNDY] • Official Discord Community Landing Page</p>
+  </footer>
+
+  <script>
+    // Typewriter Effect
+    const phrases = [
+      "Free Fire • Roblox • Minecraft",
+      "Active Voice Rooms & Events",
+      "Anime Community & Creators",
+      "Wear The [UNDY] Tag Proudly"
+    ];
+    let i = 0, j = 0, deleting = false;
+    const typeEl = document.getElementById("typewriter");
+
+    function typeLoop() {
+      const current = phrases[i];
+      typeEl.textContent = deleting ? current.slice(0, j--) : current.slice(0, j++);
+      let speed = deleting ? 40 : 80;
+      if (!deleting && j > current.length) {
+        speed = 1600;
+        deleting = true;
+      } else if (deleting && j < 0) {
+        deleting = false;
+        i = (i + 1) % phrases.length;
+        j = 0;
+        speed = 350;
+      }
+      setTimeout(typeLoop, speed);
+    }
+    typeLoop();
+
+    // Accordion Toggle
+    function toggleRule(el) {
+      el.classList.toggle("open");
+    }
+
+    // Scroll Reveal & Counters
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          entry.target.querySelectorAll(".counter").forEach(counter => {
+            const target = +counter.getAttribute("data-target");
+            let count = 0;
+            const step = Math.max(1, Math.ceil(target / 30));
+            const update = () => {
+              count += step;
+              if (count >= target) {
+                counter.textContent = target;
+              } else {
+                counter.textContent = count;
+                requestAnimationFrame(update);
+              }
+            };
+            update();
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
